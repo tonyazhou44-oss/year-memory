@@ -1,2 +1,9 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Keep media files binary so Git does not rewrite them
+*.png binary
+*.webp binary
+*.mp3 binary
+*.mp4 binary
+*.wav binary

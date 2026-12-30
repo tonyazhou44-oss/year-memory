@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8cf85">
+<title>我们的年度回忆</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f5d18d}
+body{font-family:system-ui,-apple-system,"PingFang SC",sans-serif}
+/* Keep exactly the same phone-canvas sizing as memory_pages_responsive */
+#stage{position:relative;width:100vw;height:100vh;height:100svh;overflow:hidden;background:#f5d18d;display:grid;place-items:center;touch-action:manipulation}
+.screen{position:absolute;left:50%;top:50%;width:min(100vw,52svh);height:auto;aspect-ratio:1216 / 2642;transform:translate(-50%,-50%);overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 850ms ease,visibility 850ms ease;background:#f5d18d}
+.screen.active{opacity:1;visibility:visible;pointer-events:auto}
+video{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#f5d18d}
+#page3{background:#f8cf85}
+#page3 .bg,#page3 .layer,#page3 .entry{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center}
+#page3 .bg{z-index:0}
+#page3 .text{z-index:1;opacity:0;transform:translateY(-115%)}
+#page3 .six{z-index:2;opacity:0}
+#page3 .entry{background:transparent;opacity:0;visibility:hidden;pointer-events:none;z-index:3}
+#page3 .entry.show{opacity:1;visibility:visible}
+#page3 #tianshengEntry,#page3 #tianshengHold{z-index:4}
+#page3 #tianshengEntry{visibility:visible;transition:opacity 900ms ease}
+#page3 #tianshengEntry.show{visibility:visible}
+#page4{background:#f8cf85}
+#page4 .bg,#page4 .fade{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center}
+#page4 .bg{z-index:0}
+#page4 .fade{opacity:0;transition:opacity 900ms ease;pointer-events:none;z-index:2}
+#page4 .fade.show{opacity:1}
+#page4 .candy{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;opacity:0;visibility:hidden;pointer-events:none;z-index:3}
+#page4 .candy.show{opacity:1;visibility:visible}
+#page5,#page6,#page7,#page8,#page9,#page10,#page11,#page12{background:#f8cf85}
+#page5 .bg,#page5 .cong,#page6 .bg,#page6 .layer,#page7 .bg,#page7 .layer,#page8 .bg,#page8 .layer,#page9 .bg,#page9 .layer,#page10 .bg,#page10 .layer,#page11 .bg,#page11 .layer,#page12 .bg,#page12 .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center}
+#page5 .bg,#page6 .bg,#page7 .bg,#page8 .bg,#page9 .bg,#page10 .bg,#page11 .bg,#page12 .bg{z-index:0}
+#page12 .scene{z-index:1;opacity:0;transition:opacity 900ms ease;pointer-events:none}
+#page12 .scene.show{opacity:1}
+#page12 .paper{z-index:2;opacity:0;transition:opacity 900ms ease;pointer-events:none}
+#page12 .paper.show{opacity:1}
+#page12 .date{z-index:3;opacity:0;transform:translateX(-115%);pointer-events:none}
+#page12 .date.slide{animation:dateSlide 1.2s cubic-bezier(.18,.78,.25,1) forwards}
+#page12 .fade{z-index:4;opacity:0;transition:opacity 900ms ease;pointer-events:none}
+#page12 .fade.show{opacity:1}
+#page5 .cong{opacity:0;visibility:hidden;pointer-events:none;z-index:2}
+#page5 .cong.show{opacity:1;visibility:visible}
+#page6 .scene,#page7 .scene,#page8 .scene,#page9 .scene,#page10 .scene,#page11 .scene{z-index:1;opacity:0;transition:opacity 900ms ease;pointer-events:none}
+#page6 .scene.show,#page7 .scene.show,#page8 .scene.show,#page9 .scene.show,#page10 .scene.show,#page11 .scene.show{opacity:1}
+#page6 .date,#page7 .date,#page8 .date,#page9 .date,#page10 .date,#page11 .date{z-index:2;opacity:0;transform:translateX(-115%);pointer-events:none}
+#page6 .date.slide,#page7 .date.slide,#page8 .date.slide,#page9 .date.slide,#page10 .date.slide,#page11 .date.slide{animation:dateSlide 1.2s cubic-bezier(.18,.78,.25,1) forwards}
+#page6 .fade,#page7 .fade,#page8 .fade,#page9 .fade,#page10 .fade,#page11 .fade{z-index:3;opacity:0;transition:opacity 900ms ease;pointer-events:none}
+#page6 .fade.show,#page7 .fade.show,#page8 .fade.show,#page9 .fade.show,#page10 .fade.show,#page11 .fade.show{opacity:1}
+#page6 .anim,#page7 .anim,#page8 .anim,#page9 .anim,#page11 .anim{z-index:4;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 900ms ease}
+#page6 .anim.show,#page7 .anim.show,#page8 .anim.show,#page9 .anim.show,#page11 .anim.show{opacity:1;visibility:visible}
+#page9 .plus{z-index:5;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 900ms ease}
+#page9 .plus.show{opacity:1;visibility:visible}
+#page10 .anim1,#page10 .anim2{z-index:4;opacity:0;visibility:hidden;pointer-events:none}
+#page10 .anim1{transition:none}
+#page10 .anim2{z-index:5;transition:opacity 900ms ease}
+#page10 .anim1.show{visibility:visible;animation:quakeFade 900ms ease forwards}
+#page10 .anim2.show{opacity:1;visibility:visible}
+#page10 .scene2{z-index:6;opacity:0;transition:opacity 900ms ease;pointer-events:none}
+#page10 .scene2.show{opacity:1}
+#page10 .date2{z-index:7;opacity:0;transform:translateX(-115%);pointer-events:none}
+#page10 .date2.slide{animation:dateSlide 1.2s cubic-bezier(.18,.78,.25,1) forwards}
+#page10 .fade2{z-index:8;opacity:0;transition:opacity 900ms ease;pointer-events:none}
+#page10 .fade2.show{opacity:1}
+#page10 .heart{z-index:9;opacity:0;visibility:hidden;pointer-events:none;transform-origin:47.5% 93.2%;transition:opacity 900ms ease}
+#page10 .heart.show{opacity:1;visibility:visible}
+#page10 .heart.beat{animation:heartbeat 1.2s ease-in-out infinite}
+@keyframes heartbeat{
+0%,28%,100%{transform:scale(1)}
+10%{transform:scale(1.07)}
+18%{transform:scale(1)}
+36%{transform:scale(1.11)}
+48%{transform:scale(1)}
+}
+@keyframes quakeFade{
+0%{opacity:0;transform:translate(0,0)}
+10%{opacity:.22;transform:translate(-4px,2px)}
+20%{opacity:.4;transform:translate(5px,-3px)}
+32%{opacity:.58;transform:translate(-3px,-2px)}
+44%{opacity:.74;transform:translate(4px,3px)}
+56%{opacity:.86;transform:translate(-4px,1px)}
+68%{opacity:.94;transform:translate(3px,-2px)}
+80%{opacity:.98;transform:translate(-2px,1px)}
+90%{opacity:1;transform:translate(1px,-1px)}
+100%{opacity:1;transform:translate(0,0)}
+}
+#page8 .scene2{z-index:5;opacity:0;transition:opacity 900ms ease;pointer-events:none}
+#page8 .scene2.show{opacity:1}
+#page8 .date2{z-index:6;opacity:0;transform:translateX(-115%);pointer-events:none}
+#page8 .date2.slide{animation:dateSlide 1.2s cubic-bezier(.18,.78,.25,1) forwards}
+#page8 .fade2{z-index:7;opacity:0;transition:opacity 900ms ease;pointer-events:none}
+#page8 .fade2.show{opacity:1}
+#page8 .anim1,#page8 .anim2{z-index:8;opacity:0;visibility:hidden;pointer-events:none}
+#page8 .anim1{transition:opacity 900ms ease}
+#page8 .anim1.show{opacity:1;visibility:visible}
+#page8 .anim2{z-index:9}
+#page8 .anim2.show{visibility:visible;animation:glitchFade 1.15s linear forwards}
+@keyframes glitchFade{
+  0%{opacity:0;transform:translate3d(0,0,0);filter:none;clip-path:inset(0 0 0 0)}
+  8%{opacity:.28;transform:translate3d(-7px,1px,0);filter:drop-shadow(3px 0 #ff5a4a) drop-shadow(-3px 0 #4ec4ff);clip-path:inset(0 0 68% 0)}
+  16%{opacity:.12;transform:translate3d(6px,-1px,0);clip-path:inset(34% 0 42% 0)}
+  26%{opacity:.55;transform:translate3d(-4px,0,0);filter:drop-shadow(-2px 0 #ff5a4a);clip-path:inset(58% 0 12% 0)}
+  36%{opacity:.34;transform:translate3d(5px,1px,0);clip-path:inset(18% 0 55% 0)}
+  48%{opacity:.72;transform:translate3d(-2px,0,0);filter:none;clip-path:inset(0 0 0 0)}
+  60%{opacity:.5;transform:translate3d(3px,0,0)}
+  72%{opacity:.88;transform:translate3d(-1px,0,0)}
+  84%{opacity:.76;transform:translate3d(1px,0,0)}
+  100%{opacity:1;transform:none;filter:none;clip-path:none}
+}
+@keyframes dateSlide{
+  0%{transform:translateX(-115%);opacity:0}
+  68%{transform:translateX(4%);opacity:1}
+  84%{transform:translateX(-1.6%)}
+  100%{transform:translateX(0);opacity:1}
+}
+#candyRoll{position:absolute;left:50%;top:50%;width:min(100vw,52svh);height:auto;aspect-ratio:1216 / 2642;transform:translate(-50%,-50%);object-fit:contain;object-position:center;opacity:0;visibility:hidden;pointer-events:none;z-index:8}
+#candyRoll.show{opacity:1;visibility:visible}
+#candyRoll.fadeout{opacity:0;transition:opacity 900ms ease}
+#page11 .zoomStage{position:absolute;inset:0}
+#page11.away{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 900ms ease,visibility 0s linear 900ms}
+#calendarZoom{position:absolute;left:50%;top:50%;width:min(100vw,52svh);height:auto;aspect-ratio:1216 / 2642;transform:translate(-50%,-50%);overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;z-index:9;background:transparent}
+#calendarZoom.show{opacity:1;visibility:visible}
+#calendarZoom .calBg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;opacity:0;transition:opacity 900ms ease}
+#calendarZoom.bgIn .calBg{opacity:1}
+#calendarZoom .zoomStage{position:absolute;inset:0;transform-origin:1.2% 44.4%;opacity:0;transition:opacity 700ms ease,transform 4600ms cubic-bezier(.22,.61,.18,1)}
+#calendarZoom.calIn .zoomStage{opacity:1}
+#calendarZoom.zooming .zoomStage{transform:scale(2.35)}
+#calendarZoom img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+#page12.arriving{visibility:visible;opacity:0;z-index:10;pointer-events:none;transition:opacity 1800ms ease}
+#page12.arriving.in{opacity:1}
+.screen.cut{transition:none}
+#page3.active .text{animation:dropIn 1.55s cubic-bezier(.18,.78,.25,1) .25s forwards}
+#page3.active .six{animation:fadeSix .9s ease 2.05s forwards}
+@keyframes dropIn{0%{transform:translateY(-115%);opacity:0}65%{transform:translateY(2%);opacity:1}82%{transform:translateY(-1.2%)}100%{transform:translateY(0);opacity:1}}
+@keyframes fadeSix{from{opacity:0}to{opacity:1}}
+#vinyl{position:absolute;left:calc(50% - min(100vw,52svh) / 2);top:50%;z-index:20;width:58px;height:58px;margin:0;padding:0;border:0;background:transparent;transform:translate(-50%,-50%);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#vinyl .vinylDisc{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 4px 10px rgba(73,45,20,.22);animation:vinylSpin 2.6s linear infinite;animation-play-state:paused}
+#vinyl.playing .vinylDisc{animation-play-state:running}
+#vinyl svg{display:block;width:100%;height:100%}
+@keyframes vinylSpin{to{transform:rotate(360deg)}}
+@media(max-width:520px){.screen,#candyRoll,#calendarZoom{width:min(100vw,52svh);max-height:100svh}#vinyl{left:calc(50% - min(100vw,52svh) / 2);width:52px;height:52px}}
+@media(min-width:521px){.screen,#candyRoll,#calendarZoom{width:min(420px,52svh)} .screen{box-shadow:0 10px 38px rgba(73,45,20,.16);border-radius:2px}#candyRoll,#calendarZoom{border-radius:2px}#vinyl{left:calc(50% - min(420px,52svh) / 2)}}
+@media(prefers-reduced-motion:reduce){.screen{transition:none}#page3.active .text{animation-duration:.01ms}#page3.active .six{animation-duration:.01ms;animation-delay:0s}#page4 .fade{transition:none}#candyRoll,#calendarZoom,#calendarZoom .calBg,#page12.arriving,#page11.away{transition:none}#calendarZoom .zoomStage{transition:none}#vinyl .vinylDisc{animation:none}#page6 .scene,#page6 .fade,#page6 .anim,#page7 .scene,#page7 .fade,#page7 .anim,#page8 .scene,#page8 .fade,#page8 .anim,#page8 .scene2,#page8 .fade2,#page8 .anim1,#page9 .scene,#page9 .fade,#page9 .anim,#page9 .plus,#page10 .scene,#page10 .fade,#page10 .anim1,#page10 .anim2,#page10 .scene2,#page10 .fade2,#page10 .heart,#page11 .scene,#page11 .fade,#page11 .anim,#page12 .scene,#page12 .paper,#page12 .fade{transition:none}#page6 .date.slide,#page7 .date.slide,#page8 .date.slide,#page8 .date2.slide,#page9 .date.slide,#page10 .date.slide,#page10 .date2.slide,#page11 .date.slide,#page12 .date.slide{animation-duration:.01ms}#page8 .anim2.show,#page10 .anim1.show,#page10 .heart.beat{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="互动年度回忆">
+  <section class="screen active" id="page1"><video id="video1" src="page1-fixed.mp4" autoplay muted loop playsinline preload="auto"></video></section>
+  <section class="screen" id="page2"><video id="video2" src="page2.mp4" muted playsinline preload="auto"></video></section>
+  <section class="screen" id="page3">
+    <img class="bg" src="page3-bg.webp" alt="">
+    <img class="layer text" src="page3-text.webp" alt="今年是我们认识的第……年">
+    <img class="layer six" src="page3-six.webp" alt="">
+    <img class="entry" id="sunHold" src="sun-entry-last.png" alt="">
+    <img class="entry" id="sunEntry" alt="">
+    <img class="entry" id="tianshengHold" src="tiansheng-entry-last.png" alt="">
+    <img class="entry" id="tianshengEntry" alt="">
+  </section>
+  <section class="screen" id="page4">
+    <img class="bg" src="page-bg.png" alt="">
+    <img class="fade" src="page4-online.png" alt="今年我们线上共聊天">
+    <img class="fade" src="page4-48.png" alt="48">
+    <img class="fade" src="page4-offline.png" alt="线下共见面">
+    <img class="fade" src="page4-9.png" alt="9">
+    <img class="fade" src="page4-131.png" alt="我占了你13.1%的时间">
+    <img class="fade" src="page4-chart.png" alt="">
+    <img class="candy" id="candyEnter" alt="">
+    <img class="candy" id="candyLoop" alt="">
+  </section>
+  <section class="screen" id="page5">
+    <img class="bg" src="page-bg.png" alt="">
+    <img class="cong" id="congEnter" alt="">
+    <img class="cong" id="congMove" alt="">
+  </section>
+  <section class="screen" id="page6">
+    <img class="bg" src="page-bg.png" alt="">
+    <img class="layer scene" src="p6-bg.png" alt="">
+    <img class="layer date" src="p6-date.png" alt="二月十二日">
+    <img class="layer fade" src="p6-lead.png" alt="今年第一次见面是在">
+    <img class="layer fade" src="p6-fill.png" alt="珠江新城">
+    <img class="layer fade" src="p6-keyword.png" alt="关键词">
+    <img class="layer fade" src="p6-keyword-fill.png" alt="奋斗 ing，终于再见了">
+    <img class="layer fade" src="p6-food.png" alt="食物">
+    <img class="layer fade" src="p6-food-fill.png" alt="意面">
+    <img class="layer anim" id="page6Anim" alt="">
+  </section>
+  <section class="screen" id="page7">
+    <img class="bg" src="page-bg.png" alt="">
+    <img class="layer scene" src="p7-bg.png" alt="">
+    <img class="layer date" src="p7-date.png" alt="六月九日">
+    <img class="layer fade" src="p7-lead.png" alt="今天是一个特别放松的日子">
+    <img class="layer fade" src="p7-fill.png" alt="高圣锅贴">
+    <img class="layer fade" src="p7-keyword.png" alt="关键词">
+    <img class="layer fade" src="p7-keyword-fill.png" alt="做饭，买菜">
+    <img class="layer fade" src="p7-food.png" alt="食物">
+    <img class="layer fade" src="p7-food-fill.png" alt="野生菌火锅 + 果汁">
+    <img class="layer anim" id="page7Anim" alt="">
+  </section>
+  <section class="screen" id="page8">
+    <img class="bg" src="page-bg.png" alt="">
+    <img class="layer scene" src="p8-bg.png" alt="">
+    <img class="layer date" src="p8-date.png" alt="六月十九日">
+    <img class="layer fade" src="p8-lead.png" alt="今天发现了胡金璇的感情经历">
+    <img class="layer fade" src="p8-fill.png" alt="胡金璇">
+    <img class="layer fade" src="p8-keyword.png" alt="关键词">
+    <img class="layer fade" src="p8-keyword-fill.png" alt="四人行，游戏，八卦，不懂">
+    <img class="layer fade" src="p8-food.png" alt="食物">
+    <img class="layer fade" src="p8-food-fill.png" alt="Pizza，热干雪糕">
+    <img class="layer anim" id="page8Anim" src="p8-anim.png" alt="">
+    <img class="layer scene2" src="p8b-bg.png" alt="">
+    <img class="layer date2" src="p8b-date.png" alt="七月四日">
+    <img class="layer fade2" src="p8b-lead.png" alt="今天玩了一个超大型">
+    <img class="layer fade2" src="p8b-fill.png" alt="密室">
+    <img class="layer fade2" src="p8b-keyword.png" alt="关键词">
+    <img class="layer fade2" src="p8b-keyword-fill.png" alt="又四人行，超绝对暗号，新奇">
+    <img class="layer fade2" src="p8b-food.png" alt="食物">
+    <img class="layer fade2" src="p8b-food-fill.png" alt="探案！">
+    <img class="layer anim1" id="page8Anim1" src="p8b-anim1.png" alt="">
+    <img class="layer anim2" id="page8Anim2" src="p8b-anim2.png" alt="">
+  </section>
+  <section class="screen" id="page9">
+    <img class="bg" src="page-bg.png" alt="">
+    <img class="layer scene" src="p9-bg.png" alt="">
+    <img class="layer date" src="p9-date.png" alt="七月三十日">
+    <img class="layer fade" src="p9-lead.png" alt="今天是你送的日子">
+    <img class="layer fade" src="p9-fill.png?v=2" alt="馕">
+    <img class="layer fade" src="p9-keyword.png" alt="关键词">
+    <img class="layer fade" src="p9-keyword-fill.png" alt="天河城商场，小概率事件的发生，新疆之旅结束">
+    <img class="layer fade" src="p9-food.png" alt="食物">
+    <img class="layer fade" src="p9-food-fill.png" alt="美味烤肉">
+    <img class="layer anim" id="page9Anim" alt="">
+    <img class="layer plus" id="page9Plus" src="p9-plus.png?v=2" alt="如此好运，有你见证，真好真好">
+  </section>
+  <section class="screen" id="page10">
+    <img class="bg" src="page-bg.png" alt="">
+    <img class="layer scene" src="p10-bg.png" alt="">
+    <img class="layer date" src="p10-date.png" alt="八月一日">
+    <img class="layer fade" src="p10-lead.png" alt="今天玩了一个机关密室">
+    <img class="layer fade" src="p10-fill.png" alt="梅兰2">
+    <img class="layer fade" src="p10-keyword.png" alt="关键词">
+    <img class="layer fade" src="p10-keyword-fill.png" alt="逗NPC，又四人行，黑">
+    <img class="layer fade" src="p10-food.png" alt="食物">
+    <img class="layer fade" src="p10-food-fill.png" alt="探鱼 x2">
+    <img class="layer anim1" id="page10Anim1" src="p10-anim1.png" alt="">
+    <img class="layer anim2" id="page10Anim2" src="p10-anim2.png" alt="我的视角">
+    <img class="layer scene2" src="p10b-bg.png" alt="">
+    <img class="layer date2" src="p10b-date.png" alt="十二月十九日">
+    <img class="layer fade2" src="p10b-lead.png" alt="今天唱了 也是我回国的第一天">
+    <img class="layer fade2" src="p10b-fill.png" alt="KTV">
+    <img class="layer fade2" src="p10b-keyword.png" alt="关键词">
+    <img class="layer fade2" src="p10b-keyword-fill.png" alt="好美味，幸福，祝愿">
+    <img class="layer fade2" src="p10b-food.png" alt="食物">
+    <img class="layer fade2" src="p10b-food-fill.png" alt="麻布食堂！万家城，杨国福 + 甜品">
+    <img class="layer heart" id="page10Heart" src="p10b-anim.png" alt="">
+  </section>
+  <section class="screen" id="page11">
+    <div class="zoomStage">
+      <img class="bg" src="page-bg.png" alt="">
+      <img class="layer scene" src="p11-bg.png" alt="">
+      <img class="layer date" src="p11-date.png" alt="十二月二十四日">
+      <img class="layer fade" src="p11-lead.png" alt="今天是我第一次来到">
+      <img class="layer fade" src="p11-fill.png" alt="沪工">
+      <img class="layer fade" src="p11-keyword.png" alt="关键词">
+      <img class="layer fade" src="p11-keyword-fill.png" alt="逛校园，你的生活">
+      <img class="layer fade" src="p11-food.png" alt="食物">
+      <img class="layer fade" src="p11-food-fill.png" alt="马兰花兰州拉面，喜在糖里">
+      <img class="layer anim" id="page11Anim" alt="">
+    </div>
+  </section>
+  <section class="screen" id="page12">
+    <img class="bg" src="page-bg.png" alt="">
+    <img class="layer scene" src="p12-bg.png" alt="">
+    <img class="layer date" src="p12-date.png" alt="十二月三十一日，一年又结束了啦">
+    <img class="layer paper" src="p12-paper.png" alt="">
+    <img class="layer fade" src="p12-letter.png" alt="生日快乐！玥晴又大一岁了，特别幸福有你这样的朋友！希望无论遇见什么样的事情，你都永远拥有开心的能力！！！也祝愿你一切都顺顺利利，好好享受接下来的校园生活。">
+    <img class="layer fade" src="p12-close.png" alt="今年结束了，却又是一个开始！2025见">
+  </section>
+  <img id="candyRoll" alt="">
+  <div id="calendarZoom" aria-hidden="true">
+    <img class="calBg" src="page-bg.png" alt="">
+    <div class="zoomStage">
+      <img id="calendarTransition" alt="">
+    </div>
+  </div>
+  <button id="vinyl" type="button" aria-label="暂停音乐" aria-pressed="false">
+    <span class="vinylDisc" aria-hidden="true">
+      <svg viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="31" fill="#3a2a24"/>
+        <circle cx="32" cy="32" r="27.5" fill="none" stroke="#5a463c" stroke-width="1.1"/>
+        <circle cx="32" cy="32" r="24.2" fill="none" stroke="#2a1d18" stroke-width="1.2"/>
+        <circle cx="32" cy="32" r="21" fill="none" stroke="#5a463c" stroke-width="1"/>
+        <circle cx="32" cy="32" r="17.8" fill="none" stroke="#2a1d18" stroke-width="1.1"/>
+        <circle cx="32" cy="32" r="14.2" fill="#f3c27a"/>
+        <circle cx="32" cy="32" r="14.2" fill="none" stroke="#e2a85a" stroke-width="1.2"/>
+        <circle cx="27.2" cy="29.4" r="1.35" fill="#6a4330"/>
+        <circle cx="36.8" cy="29.4" r="1.35" fill="#6a4330"/>
+        <path d="M27.4 35.2c1.6 2.1 7.6 2.1 9.2 0" fill="none" stroke="#6a4330" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="32" cy="32" r="2.3" fill="#e07a3a"/>
+        <ellipse cx="22" cy="18" rx="7" ry="3.2" fill="#fff" opacity=".16" transform="rotate(-28 22 18)"/>
+      </svg>
+    </span>
+  </button>
+  <audio id="bgm" src="bgm.mp3?v=3" loop preload="auto"></audio>
+  <audio id="clickDrop" src="click-drop.wav" preload="auto"></audio>
+</main>
+<script>
+const p1=document.querySelector('#page1'),p2=document.querySelector('#page2'),p3=document.querySelector('#page3'),p4=document.querySelector('#page4'),p5=document.querySelector('#page5'),p6=document.querySelector('#page6'),p7=document.querySelector('#page7'),p8=document.querySelector('#page8'),p9=document.querySelector('#page9'),p10=document.querySelector('#page10'),p11=document.querySelector('#page11'),p12=document.querySelector('#page12');
+const v1=document.querySelector('#video1'),v2=document.querySelector('#video2');
+const candyRoll=document.querySelector('#candyRoll');
+const calendarZoom=document.querySelector('#calendarZoom');
+const calendarTransition=document.querySelector('#calendarTransition');
+const bgm=document.querySelector('#bgm');
+const vinyl=document.querySelector('#vinyl');
+bgm.loop=true;
+bgm.volume=0.6;
+let bgmHeld=false;
+function syncVinyl(){
+  const playing=!bgm.paused;
+  vinyl.classList.toggle('playing', playing);
+  vinyl.setAttribute('aria-pressed', playing?'false':'true');
+  vinyl.setAttribute('aria-label', playing?'暂停音乐':'播放音乐');
+}
+function startBgm(){
+  if(bgmHeld||!bgm.paused)return;
+  const play=bgm.play();
+  if(play&&play.catch)play.catch(()=>{});
+}
+function toggleBgm(){
+  if(bgm.paused){
+    bgmHeld=false;
+    const play=bgm.play();
+    if(play&&play.catch)play.catch(()=>{});
+  }else{
+    bgmHeld=true;
+    bgm.pause();
+  }
+  syncVinyl();
+}
+bgm.addEventListener('play', syncVinyl);
+bgm.addEventListener('pause', syncVinyl);
+vinyl.addEventListener('click', event=>{
+  event.preventDefault();
+  event.stopPropagation();
+  toggleBgm();
+});
+syncVinyl();
+const clickDrop=document.querySelector('#clickDrop');
+clickDrop.volume=0.78;
+// Play the cute water-drip click on each tap.
+function playDrop(){
+  const sound=clickDrop.cloneNode();
+  sound.volume=clickDrop.volume;
+  const play=sound.play();
+  if(play&&play.catch)play.catch(()=>{});
+}
+function onFirstSound(event){
+  if(event.target.closest('#vinyl'))return;
+  startBgm();
+}
+// Browsers block sound until a tap, so the first touch starts the looping track.
+startBgm();
+document.addEventListener('pointerdown', onFirstSound);
+document.addEventListener('keydown', onFirstSound);
+document.addEventListener('pointerdown', playDrop);
+let moved=false;
+function show(target){[p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12].forEach(p=>p.classList.remove('active'));target.classList.add('active')}
+function waitForTap(page, onTap){
+  const handler=()=>{
+    page.removeEventListener('click', handler);
+    onTap();
+  };
+  page.addEventListener('click', handler);
+}
+// Opening video repeats continuously until the visitor taps the first page.
+v1.loop=true;const start=v1.play();if(start&&start.catch)start.catch(()=>{});
+p1.addEventListener('click',()=>{if(moved)return;moved=true;v1.pause();show(p2);v2.currentTime=0;const play=v2.play();if(play&&play.catch)play.catch(()=>{p2.addEventListener('click',()=>v2.play(),{once:true})})});
+const sunEntry=document.querySelector('#sunEntry');
+const sunHold=document.querySelector('#sunHold');
+const tianshengEntry=document.querySelector('#tianshengEntry');
+const tianshengHold=document.querySelector('#tianshengHold');
+// 16 frames at 150ms: a little slower than the original 111ms timing.
+const ENTRY_MS=2400;
+let finalSequenceStarted=false;
+const sunPreload=new Image();
+const tianshengPreload=new Image();
+sunPreload.src='sun-entry.png';
+tianshengPreload.src='tiansheng-entry.png';
+function playAndHold(anim, hold, src, onFinished){
+  hold.classList.remove('show');
+  anim.classList.add('show');
+  // Reassigning src restarts the APNG from its first frame.
+  anim.removeAttribute('src');
+  anim.src=src;
+  window.setTimeout(()=>{
+    hold.classList.add('show');
+    anim.classList.remove('show');
+    anim.removeAttribute('src');
+    if(onFinished) onFinished();
+  }, ENTRY_MS+80);
+}
+function startFinalSequence(){
+  if(finalSequenceStarted)return;
+  finalSequenceStarted=true;
+  // Text and the number 6 settle first. Then the sun enters, then 天省.
+  // Both layers keep their original colors and stay above the page artwork.
+  playAndHold(sunEntry,sunHold,'sun-entry.png',()=>{
+    playAndHold(tianshengEntry,tianshengHold,'tiansheng-entry.png',()=>{
+      p3.addEventListener('click',goToPage4,{once:true});
+    });
+  });
+}
+v2.addEventListener('ended',()=>{
+  if(!p2.classList.contains('active')) return;
+  v2.pause();
+  show(p3);
+  const text=p3.querySelector('.text'),six=p3.querySelector('.six');
+  text.style.animation='none';six.style.animation='none';
+  void p3.offsetWidth;
+  text.style.animation='';six.style.animation='';
+  finalSequenceStarted=false;
+  sunEntry.classList.remove('show');
+  sunHold.classList.remove('show');
+  tianshengEntry.classList.remove('show');
+  tianshengHold.classList.remove('show');
+  sunEntry.removeAttribute('src');
+  tianshengEntry.removeAttribute('src');
+  // Text drop: 0.25s delay + 1.55s; number 6: 2.05s delay + 0.9s.
+  window.setTimeout(startFinalSequence,3050);
+});
+const page4Fades=[...p4.querySelectorAll('.fade')];
+const candyEnter=document.querySelector('#candyEnter');
+const candyLoop=document.querySelector('#candyLoop');
+const candyEnterPreload=new Image();
+const candyLoopPreload=new Image();
+const candyRollPreload=new Image();
+candyEnterPreload.src='candy-enter.png';
+candyLoopPreload.src='candy-loop.png';
+candyRollPreload.src='candy-roll.png';
+// 4 frames at 200ms.
+const CANDY_ENTER_MS=800;
+let page4Timer=0;
+let candyTimer=0;
+function goToPage4(){
+  show(p4);
+  startPage4();
+}
+function resetCandy(){
+  window.clearTimeout(candyTimer);
+  candyEnter.classList.remove('show');
+  candyLoop.classList.remove('show');
+  candyEnter.removeAttribute('src');
+  candyLoop.removeAttribute('src');
+}
+function startCandy(){
+  resetCandy();
+  // Entrance plays once, then the moving candy loops from the same pose.
+  candyEnter.classList.add('show');
+  candyEnter.src='candy-enter.png';
+  candyTimer=window.setTimeout(()=>{
+    candyLoop.classList.add('show');
+    candyLoop.removeAttribute('src');
+    candyLoop.src='candy-loop.png';
+    candyEnter.classList.remove('show');
+    candyEnter.removeAttribute('src');
+  }, CANDY_ENTER_MS);
+}
+function startPage4(){
+  window.clearTimeout(page4Timer);
+  resetCandy();
+  page4Fades.forEach(layer=>layer.classList.remove('show'));
+  // 线上 appears first. 48 and 9 each wait for a tap.
+  page4Timer=window.setTimeout(()=>{
+    page4Fades[0].classList.add('show');
+    page4Timer=window.setTimeout(()=>{
+      waitForTap(p4,()=>{
+        page4Fades[1].classList.add('show');
+        page4Timer=window.setTimeout(()=>{
+          page4Fades[2].classList.add('show');
+          page4Timer=window.setTimeout(()=>{
+            waitForTap(p4,()=>{
+              page4Fades[3].classList.add('show');
+              page4Timer=window.setTimeout(revealPage4Rest,1100);
+            });
+          },1100);
+        },1100);
+      });
+    },900);
+  },280);
+}
+function revealPage4Rest(){
+  page4Fades[4].classList.add('show');
+  startCandy();
+  page4Timer=window.setTimeout(()=>{
+    page4Fades[5].classList.add('show');
+    page4Timer=window.setTimeout(()=>{
+      p4.addEventListener('click',playCandyRoll,{once:true});
+    },900);
+  },1100);
+}
+// 12 frames at 125ms. The last frames cover the whole page.
+const CANDY_ROLL_MS=1500;
+const CANDY_ROLL_COVER_MS=1125;
+let candyRollStarted=false;
+function playCandyRoll(){
+  if(candyRollStarted)return;
+  candyRollStarted=true;
+  candyRoll.classList.add('show');
+  candyRoll.removeAttribute('src');
+  candyRoll.src='candy-roll.png';
+  // Switch pages only after the rolling candy has covered the screen.
+  window.setTimeout(()=>{
+    resetCandy();
+    p4.classList.add('cut');
+    p5.classList.add('cut');
+    show(p5);
+  }, CANDY_ROLL_COVER_MS);
+  // After the roll covers the page, fade it out so the next page appears gradually.
+  window.setTimeout(()=>{
+    candyRoll.classList.add('fadeout');
+  }, CANDY_ROLL_MS);
+  window.setTimeout(()=>{
+    candyRoll.classList.remove('show','fadeout');
+    candyRoll.removeAttribute('src');
+    p4.classList.remove('cut');
+    p5.classList.remove('cut');
+    startPage5();
+  }, CANDY_ROLL_MS+940);
+}
+const congEnter=document.querySelector('#congEnter');
+const congMove=document.querySelector('#congMove');
+const congEnterPreload=new Image();
+const congMovePreload=new Image();
+congEnterPreload.src='cong-enter.png';
+congMovePreload.src='cong-move.png';
+// 11 frames at 200ms, then 18 frames at 125ms.
+const CONG_ENTER_MS=2200;
+const CONG_MOVE_MS=2250;
+let page5Started=false;
+function startPage5(){
+  if(page5Started)return;
+  page5Started=true;
+  congEnter.classList.add('show');
+  congEnter.removeAttribute('src');
+  congEnter.src='cong-enter.png';
+  window.setTimeout(()=>{
+    congMove.classList.add('show');
+    congMove.removeAttribute('src');
+    congMove.src='cong-move.png';
+    congEnter.classList.remove('show');
+    congEnter.removeAttribute('src');
+    window.setTimeout(()=>{
+      congMove.classList.remove('show');
+      congMove.removeAttribute('src');
+      show(p6);
+      startPage6();
+    }, CONG_MOVE_MS);
+  }, CONG_ENTER_MS);
+}
+const page6Scene=p6.querySelector('.scene');
+const page6Date=p6.querySelector('.date');
+const page6Fades=[...p6.querySelectorAll('.fade')];
+const page6Anim=document.querySelector('#page6Anim');
+const page6AnimPreload=new Image();
+page6AnimPreload.src='p6-anim.png';
+let page6Started=false;
+let page6Timer=0;
+function startPage6(){
+  if(page6Started)return;
+  page6Started=true;
+  window.clearTimeout(page6Timer);
+  page6Scene.classList.remove('show');
+  page6Date.classList.remove('slide');
+  page6Fades.forEach(layer=>layer.classList.remove('show'));
+  page6Anim.classList.remove('show');
+  page6Anim.removeAttribute('src');
+  // Background fades in with the page, then the date slides in from the left.
+  page6Scene.classList.add('show');
+  page6Timer=window.setTimeout(()=>{
+    page6Date.classList.add('slide');
+    page6Timer=window.setTimeout(revealPage6Lead, 1450);
+  }, 900);
+}
+function revealPage6Lead(){
+  page6Fades[0].classList.add('show');
+  page6Timer=window.setTimeout(()=>{
+    waitForTap(p6,()=>revealPage6Rest(1));
+  }, 900);
+}
+function revealPage6Rest(index){
+  if(index>=page6Fades.length){
+    page6Anim.classList.add('show');
+    page6Anim.removeAttribute('src');
+    page6Anim.src='p6-anim.png';
+    page6Timer=window.setTimeout(()=>{
+      p6.addEventListener('click',()=>{
+        show(p7);
+        startPage7();
+      },{once:true});
+    }, 900);
+    return;
+  }
+  page6Fades[index].classList.add('show');
+  page6Timer=window.setTimeout(()=>revealPage6Rest(index+1), 1100);
+}
+const page7Scene=p7.querySelector('.scene');
+const page7Date=p7.querySelector('.date');
+const page7Fades=[...p7.querySelectorAll('.fade')];
+const page7Anim=document.querySelector('#page7Anim');
+const page7AnimPreload=new Image();
+page7AnimPreload.src='p7-anim.png';
+let page7Started=false;
+let page7Timer=0;
+function startPage7(){
+  if(page7Started)return;
+  page7Started=true;
+  window.clearTimeout(page7Timer);
+  page7Scene.classList.remove('show');
+  page7Date.classList.remove('slide');
+  page7Fades.forEach(layer=>layer.classList.remove('show'));
+  page7Anim.classList.remove('show');
+  page7Anim.removeAttribute('src');
+  page7Scene.classList.add('show');
+  page7Timer=window.setTimeout(()=>{
+    page7Date.classList.add('slide');
+    page7Timer=window.setTimeout(revealPage7Lead, 1450);
+  }, 900);
+}
+function revealPage7Lead(){
+  page7Fades[0].classList.add('show');
+  page7Timer=window.setTimeout(()=>{
+    waitForTap(p7,()=>revealPage7Rest(1));
+  }, 900);
+}
+function revealPage7Rest(index){
+  if(index>=page7Fades.length){
+    page7Anim.classList.add('show');
+    page7Anim.removeAttribute('src');
+    page7Anim.src='p7-anim.png';
+    page7Timer=window.setTimeout(()=>{
+      p7.addEventListener('click',()=>{
+        show(p8);
+        startPage8();
+      },{once:true});
+    }, 900);
+    return;
+  }
+  page7Fades[index].classList.add('show');
+  page7Timer=window.setTimeout(()=>revealPage7Rest(index+1), 1100);
+}
+const page8Scene=p8.querySelector('.scene');
+const page8Date=p8.querySelector('.date');
+const page8Fades=[...p8.querySelectorAll('.fade')];
+const page8Anim=document.querySelector('#page8Anim');
+const page8Scene2=p8.querySelector('.scene2');
+const page8Date2=p8.querySelector('.date2');
+const page8Fades2=[...p8.querySelectorAll('.fade2')];
+const page8Anim1=document.querySelector('#page8Anim1');
+const page8Anim2=document.querySelector('#page8Anim2');
+let page8Started=false;
+let page8Timer=0;
+function startPage8(){
+  if(page8Started)return;
+  page8Started=true;
+  window.clearTimeout(page8Timer);
+  page8Scene.classList.remove('show');
+  page8Date.classList.remove('slide');
+  page8Fades.forEach(layer=>layer.classList.remove('show'));
+  page8Anim.classList.remove('show');
+  page8Scene2.classList.remove('show');
+  page8Date2.classList.remove('slide');
+  page8Fades2.forEach(layer=>layer.classList.remove('show'));
+  page8Anim1.classList.remove('show');
+  page8Anim2.classList.remove('show');
+  page8Scene.classList.add('show');
+  page8Timer=window.setTimeout(()=>{
+    page8Date.classList.add('slide');
+    page8Timer=window.setTimeout(revealPage8Lead, 1450);
+  }, 900);
+}
+function revealPage8Lead(){
+  page8Fades[0].classList.add('show');
+  page8Timer=window.setTimeout(()=>{
+    waitForTap(p8,()=>revealPage8Rest(1));
+  }, 900);
+}
+function revealPage8Rest(index){
+  if(index>=page8Fades.length){
+    page8Anim.classList.add('show');
+    page8Timer=window.setTimeout(startPage8Second, 900);
+    return;
+  }
+  page8Fades[index].classList.add('show');
+  page8Timer=window.setTimeout(()=>revealPage8Rest(index+1), 1100);
+}
+function startPage8Second(){
+  page8Scene2.classList.add('show');
+  page8Timer=window.setTimeout(()=>{
+    page8Date2.classList.add('slide');
+    page8Timer=window.setTimeout(revealPage8SecondLead, 1450);
+  }, 900);
+}
+function revealPage8SecondLead(){
+  page8Fades2[0].classList.add('show');
+  page8Timer=window.setTimeout(()=>{
+    waitForTap(p8,()=>revealPage8SecondRest(1));
+  }, 900);
+}
+function revealPage8SecondRest(index){
+  if(index>=page8Fades2.length){
+    page8Anim1.classList.add('show');
+    page8Timer=window.setTimeout(()=>{
+      page8Anim2.classList.add('show');
+      page8Timer=window.setTimeout(()=>{
+        p8.addEventListener('click',()=>{
+          show(p9);
+          startPage9();
+        },{once:true});
+      }, 1150);
+    }, 900);
+    return;
+  }
+  page8Fades2[index].classList.add('show');
+  page8Timer=window.setTimeout(()=>revealPage8SecondRest(index+1), 1100);
+}
+const page9Scene=p9.querySelector('.scene');
+const page9Date=p9.querySelector('.date');
+const page9Fades=[...p9.querySelectorAll('.fade')];
+const page9Anim=document.querySelector('#page9Anim');
+const page9Plus=document.querySelector('#page9Plus');
+const page9AnimPreload=new Image();
+page9AnimPreload.src='p9-anim.png?v=2';
+let page9Started=false;
+let page9Timer=0;
+let page9CycleMs=0;
+const page9CycleReady=fetch('p9-anim.png?v=2').then(res=>res.arrayBuffer()).then(buf=>{
+  page9CycleMs=apngCycleMs(buf);
+  return page9CycleMs;
+}).catch(()=>0);
+function apngCycleMs(buffer){
+  const bytes=new Uint8Array(buffer);
+  const view=new DataView(buffer);
+  if(bytes.length<8||bytes[0]!==0x89)return 0;
+  let offset=8;
+  let total=0;
+  let animated=false;
+  while(offset+12<=bytes.length){
+    const length=view.getUint32(offset);
+    const type=String.fromCharCode(bytes[offset+4],bytes[offset+5],bytes[offset+6],bytes[offset+7]);
+    if(type==='acTL')animated=true;
+    if(type==='fcTL'&&length>=26){
+      const delayNum=view.getUint16(offset+8+20);
+      const delayDen=view.getUint16(offset+8+22)||100;
+      total+=delayNum/delayDen*1000;
+    }
+    if(type==='IEND')break;
+    offset+=12+length;
+  }
+  return animated?Math.round(total):0;
+}
+function startPage9(){
+  if(page9Started)return;
+  page9Started=true;
+  window.clearTimeout(page9Timer);
+  page9Scene.classList.remove('show');
+  page9Date.classList.remove('slide');
+  page9Fades.forEach(layer=>layer.classList.remove('show'));
+  page9Anim.classList.remove('show');
+  page9Plus.classList.remove('show');
+  page9Anim.removeAttribute('src');
+  page9Scene.classList.add('show');
+  page9Timer=window.setTimeout(()=>{
+    page9Date.classList.add('slide');
+    page9Timer=window.setTimeout(revealPage9Lead, 1450);
+  }, 900);
+}
+function revealPage9Lead(){
+  page9Fades[0].classList.add('show');
+  page9Timer=window.setTimeout(()=>{
+    waitForTap(p9,()=>revealPage9Rest(1));
+  }, 900);
+}
+function revealPage9Rest(index){
+  if(index>=page9Fades.length){
+    page9Anim.classList.add('show');
+    page9Anim.removeAttribute('src');
+    page9Anim.src='p9-anim.png?v=2';
+    page9CycleReady.then(cycle=>{
+      const wait=Math.max(900, cycle||page9CycleMs||1000);
+      page9Timer=window.setTimeout(()=>{
+        page9Plus.classList.add('show');
+        page9Timer=window.setTimeout(()=>{
+          p9.addEventListener('click',()=>{
+            show(p10);
+            startPage10();
+          },{once:true});
+        }, 900);
+      }, wait);
+    });
+    return;
+  }
+  page9Fades[index].classList.add('show');
+  page9Timer=window.setTimeout(()=>revealPage9Rest(index+1), 1100);
+}
+const page10Scene=p10.querySelector('.scene');
+const page10Date=p10.querySelector('.date');
+const page10Fades=[...p10.querySelectorAll('.fade')];
+const page10Anim1=document.querySelector('#page10Anim1');
+const page10Anim2=document.querySelector('#page10Anim2');
+const page10Scene2=p10.querySelector('.scene2');
+const page10Date2=p10.querySelector('.date2');
+const page10Fades2=[...p10.querySelectorAll('.fade2')];
+const page10Heart=document.querySelector('#page10Heart');
+let page10Started=false;
+let page10Timer=0;
+function startPage10(){
+  if(page10Started)return;
+  page10Started=true;
+  window.clearTimeout(page10Timer);
+  page10Scene.classList.remove('show');
+  page10Date.classList.remove('slide');
+  page10Fades.forEach(layer=>layer.classList.remove('show'));
+  page10Anim1.classList.remove('show');
+  page10Anim2.classList.remove('show');
+  page10Scene2.classList.remove('show');
+  page10Date2.classList.remove('slide');
+  page10Fades2.forEach(layer=>layer.classList.remove('show'));
+  page10Heart.classList.remove('show','beat');
+  page10Scene.classList.add('show');
+  page10Timer=window.setTimeout(()=>{
+    page10Date.classList.add('slide');
+    page10Timer=window.setTimeout(revealPage10Lead, 1450);
+  }, 900);
+}
+function revealPage10Lead(){
+  page10Fades[0].classList.add('show');
+  page10Timer=window.setTimeout(()=>{
+    waitForTap(p10,()=>revealPage10Rest(1));
+  }, 900);
+}
+function revealPage10Rest(index){
+  if(index>=page10Fades.length){
+    page10Anim1.classList.add('show');
+    page10Timer=window.setTimeout(()=>{
+      page10Anim2.classList.add('show');
+      page10Timer=window.setTimeout(startPage10Second, 900);
+    }, 900);
+    return;
+  }
+  page10Fades[index].classList.add('show');
+  page10Timer=window.setTimeout(()=>revealPage10Rest(index+1), 1100);
+}
+function startPage10Second(){
+  page10Scene2.classList.add('show');
+  page10Timer=window.setTimeout(()=>{
+    page10Date2.classList.add('slide');
+    page10Timer=window.setTimeout(revealPage10SecondLead, 1450);
+  }, 900);
+}
+function revealPage10SecondLead(){
+  page10Fades2[0].classList.add('show');
+  page10Timer=window.setTimeout(()=>{
+    waitForTap(p10,()=>revealPage10SecondRest(1));
+  }, 900);
+}
+function revealPage10SecondRest(index){
+  if(index>=page10Fades2.length){
+    page10Heart.classList.add('show');
+    page10Timer=window.setTimeout(()=>{
+      page10Heart.classList.add('beat');
+      p10.addEventListener('click',()=>{
+        show(p11);
+        startPage11();
+      },{once:true});
+    }, 900);
+    return;
+  }
+  page10Fades2[index].classList.add('show');
+  page10Timer=window.setTimeout(()=>revealPage10SecondRest(index+1), 1100);
+}
+const page11Scene=p11.querySelector('.scene');
+const page11Date=p11.querySelector('.date');
+const page11Fades=[...p11.querySelectorAll('.fade')];
+const page11Anim=document.querySelector('#page11Anim');
+const page11AnimPreload=new Image();
+page11AnimPreload.src='p11-anim.png';
+const calendarTransitionPreload=new Image();
+calendarTransitionPreload.src='calendar-transition.png';
+let page11Started=false;
+let page11Timer=0;
+function startPage11(){
+  if(page11Started)return;
+  page11Started=true;
+  window.clearTimeout(page11Timer);
+  page11Scene.classList.remove('show');
+  page11Date.classList.remove('slide');
+  page11Fades.forEach(layer=>layer.classList.remove('show'));
+  page11Anim.classList.remove('show');
+  page11Anim.removeAttribute('src');
+  page11Scene.classList.add('show');
+  page11Timer=window.setTimeout(()=>{
+    page11Date.classList.add('slide');
+    page11Timer=window.setTimeout(revealPage11Lead, 1450);
+  }, 900);
+}
+function revealPage11Lead(){
+  page11Fades[0].classList.add('show');
+  page11Timer=window.setTimeout(()=>{
+    waitForTap(p11,()=>revealPage11Rest(1));
+  }, 900);
+}
+function revealPage11Rest(index){
+  if(index>=page11Fades.length){
+    page11Anim.classList.add('show');
+    page11Anim.removeAttribute('src');
+    page11Anim.src='p11-anim.png';
+    page11Timer=window.setTimeout(()=>{
+      p11.addEventListener('click', playCalendarTransition, {once:true});
+    }, 900);
+    return;
+  }
+  page11Fades[index].classList.add('show');
+  page11Timer=window.setTimeout(()=>revealPage11Rest(index+1), 1100);
+}
+// Fade page 11 to the yellow background first, then bring the calendar in.
+const CALENDAR_BG_MS=900;
+const CALENDAR_IN_MS=700;
+const CALENDAR_ZOOM_DELAY=1100;
+const CALENDAR_ZOOM_MS=4600;
+const CALENDAR_PAGE12_DELAY=1800;
+const CALENDAR_FADE_MS=1800;
+let calendarTransitionStarted=false;
+function playCalendarTransition(){
+  if(calendarTransitionStarted)return;
+  calendarTransitionStarted=true;
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  calendarTransition.removeAttribute('src');
+  calendarZoom.classList.add('show');
+  p11.classList.add('away');
+  calendarZoom.classList.add('bgIn');
+  const bgMs=reduce?0:CALENDAR_BG_MS;
+  const calInMs=reduce?0:CALENDAR_IN_MS;
+  const zoomDelay=reduce?0:CALENDAR_ZOOM_DELAY;
+  const page12Delay=reduce?200:CALENDAR_PAGE12_DELAY;
+  const fadeMs=reduce?400:CALENDAR_FADE_MS;
+  window.setTimeout(()=>{
+    calendarTransition.src='calendar-transition.png';
+    calendarZoom.classList.add('calIn');
+    window.setTimeout(()=>{
+      if(!reduce)calendarZoom.classList.add('zooming');
+      window.setTimeout(()=>{
+        p12.classList.add('arriving');
+        requestAnimationFrame(()=>p12.classList.add('in'));
+      }, page12Delay);
+    }, calInMs+zoomDelay);
+  }, bgMs);
+  window.setTimeout(()=>{
+    p12.classList.remove('arriving','in');
+    show(p12);
+    calendarZoom.classList.remove('show','bgIn','calIn','zooming');
+    calendarTransition.removeAttribute('src');
+    p11.classList.remove('away');
+    startPage12();
+  }, bgMs+calInMs+zoomDelay+page12Delay+fadeMs);
+}
+const page12Scene=p12.querySelector('.scene');
+const page12Date=p12.querySelector('.date');
+const page12Paper=p12.querySelector('.paper');
+const page12Fades=[...p12.querySelectorAll('.fade')];
+let page12Started=false;
+let page12Timer=0;
+function startPage12(){
+  if(page12Started)return;
+  page12Started=true;
+  window.clearTimeout(page12Timer);
+  page12Scene.classList.remove('show');
+  page12Date.classList.remove('slide');
+  page12Paper.classList.remove('show');
+  page12Fades.forEach(layer=>layer.classList.remove('show'));
+  page12Scene.classList.add('show');
+  page12Timer=window.setTimeout(()=>{
+    page12Date.classList.add('slide');
+    page12Timer=window.setTimeout(()=>{
+      waitForTap(p12, revealPage12Paper);
+    }, 1450);
+  }, 900);
+}
+function revealPage12Paper(){
+  page12Paper.classList.add('show');
+  page12Timer=window.setTimeout(()=>revealPage12Rest(0), 1100);
+}
+function revealPage12Rest(index){
+  if(index>=page12Fades.length)return;
+  page12Fades[index].classList.add('show');
+  if(index===page12Fades.length-1)return;
+  const next=index+1;
+  // The closing line waits 10 seconds after the letter before fading in.
+  const wait=next===page12Fades.length-1?10000:1100;
+  page12Timer=window.setTimeout(()=>revealPage12Rest(next), wait);
+}
+</script>
+</body>
+</html>
