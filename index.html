@@ -375,8 +375,24 @@ function waitForTap(page, onTap){
   page.addEventListener('click', handler);
 }
 // Opening video repeats continuously until the visitor taps the first page.
+// Phones often need a first tap before video or music can start. That tap
+// should only begin the opening animation, not skip ahead to page 2.
 v1.loop=true;const start=v1.play();if(start&&start.catch)start.catch(()=>{});
-p1.addEventListener('click',()=>{if(moved)return;moved=true;v1.pause();show(p2);v2.currentTime=0;const play=v2.play();if(play&&play.catch)play.catch(()=>{p2.addEventListener('click',()=>v2.play(),{once:true})})});
+let page1Started=false;
+function startPage1(){
+  page1Started=true;
+  startBgm();
+  const play=v1.play();
+  if(play&&play.catch)play.catch(()=>{});
+}
+p1.addEventListener('click',()=>{
+  if(moved)return;
+  if(!page1Started||v1.paused){
+    startPage1();
+    return;
+  }
+  moved=true;v1.pause();show(p2);v2.currentTime=0;const play=v2.play();if(play&&play.catch)play.catch(()=>{p2.addEventListener('click',()=>v2.play(),{once:true})});
+});
 const sunEntry=document.querySelector('#sunEntry');
 const sunHold=document.querySelector('#sunHold');
 const tianshengEntry=document.querySelector('#tianshengEntry');
